@@ -1,0 +1,2 @@
+# Optional, real post-quantum evidence protection. Use a supported patched release.
+cryptography>=50.0.0

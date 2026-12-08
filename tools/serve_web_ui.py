@@ -61,6 +61,7 @@ from phoenix_square import (
 from phoenix_subscriptions import SubscriptionError, SubscriptionStore, catalog as subscription_catalog, owner_context
 from phoenix_tier1 import Tier1SecurityManager
 from tools.readiness import readiness as platform_readiness
+from phoenix_quantum import status as quantum_status
 
 
 def load_engine():
@@ -738,6 +739,8 @@ class PhoenixWebHandler(http.server.SimpleHTTPRequestHandler):
                 self.write_json(self.status_payload())
             elif parsed.path == "/api/platform-readiness":
                 self.write_json(platform_readiness())
+            elif parsed.path == "/api/quantum-status":
+                self.write_json({"ok": True, "quantum": quantum_status()})
             elif parsed.path == "/api/security-basics":
                 self.write_json({
                     "ok": True,

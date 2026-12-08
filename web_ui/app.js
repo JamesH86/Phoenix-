@@ -71,6 +71,7 @@ const panelConfig = {
     controls: ["fraud", "hackerone"],
     actions: [
       ["summary", "Executive Summary"],
+      ["quantum-status", "Quantum Shield Self-Test"],
       ["bug-report", "Finding Report Draft"],
       ["fraud", "Fraud Workspace"],
       ["guardrails", "Guardrails"],
@@ -1194,6 +1195,11 @@ async function runAction(action) {
     const handle = encodeURIComponent(hackeroneHandleInput.value.trim() || "external program");
     const result = await api(`/api/hackerone-readiness?handle=${handle}`);
     renderOutput("External Program Readiness", result.text);
+    return;
+  }
+  if (action === "quantum-status") {
+    const result = await api("/api/quantum-status");
+    renderOutput("Quantum Shield", JSON.stringify(result.quantum, null, 2) + "\n\nProtect files locally with tools/phoenix_quantum.py. This self-test does not attest to HTTPS or cloud deployment security.");
     return;
   }
   if (action === "summary") {
