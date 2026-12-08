@@ -169,3 +169,12 @@ python3 tools/smoke_web_ui.py
 ```
 
 Do not commit local secrets, API keys, exported fraud data, scope files, chat memory, or evidence files.
+
+## Quantum Shield: post-quantum evidence protection
+
+The optional Quantum Shield module adds hybrid ML-KEM-768/X25519 HPKE encryption
+with AES-256-GCM and ML-DSA-65 evidence signatures. Run the real self-test from
+Reports & Evidence or with `python tools/phoenix_quantum.py self-test`.
+Install the optional backend and follow the key-management and file-protection
+instructions in [Post-Quantum Evidence Protection](docs/POST_QUANTUM.md).
+Existing loopback/remote HTTPS, authentication, and billing are unchanged.
